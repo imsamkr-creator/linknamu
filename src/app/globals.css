@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2b211c;
+  --muted: #7a6a60;
+  /* 따뜻한 크림 베이스 + 피치·살구·로즈 빛 번짐 */
+  --bg-base: #fbf4ec;
+  --bg-glow-1: #ffd9bf;
+  --bg-glow-2: #ffe9c7;
+  --bg-glow-3: #f8d3d6;
 }
 
 @theme inline {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-muted: var(--muted);
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #f4ebe4;
+    --muted: #b8a89d;
+    --bg-base: #1a1311;
+    --bg-glow-1: #3d2419;
+    --bg-glow-2: #33261a;
+    --bg-glow-3: #36202a;
   }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-base);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+/* 스크롤해도 배경이 고정되도록 별도 레이어로 깔아 둡니다 (iOS의 background-attachment: fixed 문제 회피). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 45% at 15% 0%, var(--bg-glow-1) 0%, transparent 70%),
+    radial-gradient(55% 40% at 90% 15%, var(--bg-glow-2) 0%, transparent 70%),
+    radial-gradient(70% 50% at 50% 100%, var(--bg-glow-3) 0%, transparent 70%),
+    var(--bg-base);
 }
