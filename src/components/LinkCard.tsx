@@ -4,11 +4,12 @@ type LinkCardProps = {
 };
 
 export default function LinkCard({ title, url }: LinkCardProps) {
+  // mailto: 같은 링크는 새 탭으로 열면 빈 탭만 남으므로, 웹 주소일 때만 새 탭으로 엽니다.
+  const isWeb = /^https?:\/\//.test(url);
   return (
     <a
       href={url}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(isWeb && { target: "_blank", rel: "noopener noreferrer" })}
       className={[
         // 글래스모피즘: 반투명 흰 배경 + 배경 블러 + 얇은 밝은 테두리
         "block w-full rounded-2xl border border-white/70 bg-white/45 px-6 py-[18px] text-center text-[15px] font-semibold backdrop-blur-xl",

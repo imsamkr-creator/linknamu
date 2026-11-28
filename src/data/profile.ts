@@ -20,6 +20,6 @@ export const profile: ProfileData = {
   links: [
     { id: "github", title: "GitHub", url: "https://github.com" },
     { id: "singa-ms", title: "🏫 신가중학교", url: "https://singa.jge.ms.kr/main/main.php" },
-    { id: "blog", title: "Blog", url: "https://example.com" },
+    { id: "email", title: "메일 보내기", url: "mailto:imsam.kr@gmail.com" },
   ],
 };
